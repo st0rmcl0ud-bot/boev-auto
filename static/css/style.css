@@ -1,0 +1,667 @@
+/* ============================================================
+   BOEVAUTO — премиальная чёрно-золотая тема
+   ============================================================ */
+
+:root {
+    --black: #0f1115;
+    --graphite: #14171d;
+    --graphite-light: #1a1e25;
+    --gold: #d4af37;
+    --gold-light: #f5c542;
+    --gold-dark: #b8860b;
+    /* Третий акцент — холодный технический синий / ледяной циан.
+       Баланс палитры: 60% графит / 30% золото / 10% синий. */
+    --accent-cyan: #38bdf8;
+    --accent-cyan-light: #7dd3fc;
+    --accent-cyan-glow: rgba(56, 189, 248, 0.14);
+    --ink: #111111;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--black);
+    -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: 'Oswald', sans-serif; letter-spacing: 0.01em; }
+.font-logo { font-family: 'Russo One', sans-serif; }
+
+::selection { background: rgba(212, 175, 55, 0.35); color: #fff; }
+
+/* Тонкий золотой скроллбар */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: #2a2a30; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+/* ---------- Золотой градиентный текст ---------- */
+.gold-gradient-text {
+    background: linear-gradient(120deg, #f5c542 0%, #d4af37 45%, #b8860b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* ---------- Золотые кнопки ---------- */
+.btn-gold {
+    background: linear-gradient(135deg, #f5c542 0%, #d4af37 55%, #c19a2e 100%);
+    color: var(--ink);
+    font-weight: 800;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(212, 175, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    filter: brightness(1.05);
+}
+
+.btn-outline-gold {
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.04);
+    font-weight: 700;
+    border-radius: 14px;
+    transition: all 0.25s ease;
+}
+.btn-outline-gold:hover {
+    background: rgba(212, 175, 55, 0.14);
+    border-color: var(--gold);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ---------- Шапка ---------- */
+.site-header {
+    background: rgba(15, 17, 21, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(234, 179, 8, 0.12);
+}
+.nav-link { position: relative; transition: color 0.25s ease; }
+.nav-link:hover { color: var(--gold-light); }
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    /* Тонкий перелив золото → холодный синий */
+    background: linear-gradient(90deg, var(--gold-light) 0%, var(--gold) 45%, var(--accent-cyan) 100%);
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* ---------- Hero ---------- */
+.hero { min-height: 100vh; background: var(--black); }
+.hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.38;
+    z-index: 0;
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* Тёплый золотой ключевой свет справа сверху + холодный синий контровой слева снизу */
+    background:
+        linear-gradient(180deg, rgba(15, 17, 21, 0.9) 0%, rgba(15, 17, 21, 0.55) 42%, rgba(15, 17, 21, 0.92) 100%),
+        radial-gradient(ellipse at 78% 18%, rgba(234, 179, 8, 0.14), transparent 55%),
+        radial-gradient(ellipse at 12% 86%, rgba(56, 189, 248, 0.1), transparent 58%);
+}
+
+/* Золотые звёзды */
+.stars { letter-spacing: 0.12em; text-shadow: 0 0 18px rgba(245, 197, 66, 0.55); }
+
+/* Бейдж рейтинга */
+.rating-badge {
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: var(--gold-light);
+}
+
+/* ---------- Технологические бейджи (холодный синий, 10% палитры) ---------- */
+.tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: #bae6fd;
+    background: var(--accent-cyan-glow);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.tech-badge:hover {
+    border-color: rgba(56, 189, 248, 0.7);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.tech-badge svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    color: var(--accent-cyan);
+}
+/* Статус «Сейчас закрыто» — бейдж гаснет, но остаётся читаемым */
+.tech-badge.is-muted {
+    color: #9ca3af;
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+}
+
+/* Пульсирующая точка статуса «Работаем сейчас» */
+.tech-badge-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 999px;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 0 12px rgba(56, 189, 248, 0.75);
+}
+.tech-badge-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    animation: techPulse 2.4s ease-out infinite;
+}
+.tech-badge.is-muted .tech-badge-dot {
+    background: #9ca3af;
+    box-shadow: none;
+}
+.tech-badge.is-muted .tech-badge-dot::after { animation: none; }
+
+@keyframes techPulse {
+    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+/* ---------- Карточки ---------- */
+.gold-card {
+    background: #14171d;
+    border: 1px solid rgba(234, 179, 8, 0.16);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.gold-card:hover {
+    transform: translateY(-4px);
+    border-color: transparent;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 34px rgba(56, 189, 248, 0.1);
+}
+
+/* Тонкая градиентная обводка при наведении: золото → холодный синий.
+   Псевдоэлемент-рамка (mask + padding) сохраняет border-radius карточки. */
+.gold-card,
+.review-card { position: relative; }
+.gold-card::before,
+.review-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    box-sizing: border-box;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+        rgba(245, 197, 66, 0.85) 0%,
+        rgba(234, 179, 8, 0.35) 38%,
+        rgba(56, 189, 248, 0.45) 72%,
+        rgba(56, 189, 248, 0.85) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+.gold-card:hover::before,
+.review-card:hover::before { opacity: 1; }
+
+/* ---------- Таблица услуг ---------- */
+.service-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.service-row:last-child { border-bottom: none; }
+.service-title { font-weight: 600; color: #f3f3f3; }
+.service-note { font-size: 0.78rem; color: #8a8a92; margin-top: 2px; }
+.service-dots {
+    flex: 1 1 auto;
+    border-bottom: 1px dotted rgba(212, 175, 55, 0.35);
+    transform: translateY(-4px);
+}
+.service-price {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--gold-light);
+    white-space: nowrap;
+}
+
+/* ---------- Категории: липкая навигация ---------- */
+.cat-nav {
+    position: sticky;
+    top: 64px;
+    z-index: 30;
+    background: rgba(15, 17, 21, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+}
+.cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #c7c7cc;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+}
+.cat-chip:hover { color: var(--gold-light); border-color: rgba(212, 175, 55, 0.5); }
+.cat-chip.is-active { background: linear-gradient(135deg, #f5c542, #d4af37); color: var(--ink); border-color: transparent; }
+
+@media (min-width: 1024px) {
+    .cat-nav { top: 80px; }
+}
+
+/* ---------- Секция «Запчасти под заказ» ---------- */
+.parts-block {
+    position: relative;
+    overflow: hidden;
+    /* Тёплый золотой свет справа сверху + холодный синий отскок слева снизу */
+    background:
+        radial-gradient(ellipse at 15% 100%, rgba(56, 189, 248, 0.07), transparent 55%),
+        radial-gradient(ellipse at 85% 0%, rgba(234, 179, 8, 0.08), transparent 55%),
+        #14171d;
+    border: 1px solid rgba(234, 179, 8, 0.16);
+}
+
+/* ---------- Заголовок секции ---------- */
+.section-kicker {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* ---------- Появление при скролле ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Отзывы и карточки работ ---------- */
+.review-card {
+    background: #14171d;
+    border: 1px solid rgba(234, 179, 8, 0.16);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.review-card:hover {
+    border-color: transparent;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 0 30px rgba(56, 189, 248, 0.09);
+}
+
+/* ---------- Плавающая кнопка звонка на мобильных ---------- */
+.floating-call {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5c542, #d4af37);
+    color: var(--ink);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.45);
+    transition: transform 0.25s ease;
+}
+.floating-call:hover { transform: scale(1.08); }
+
+/* ---------- Калькулятор стоимости ---------- */
+.calc-panel {
+    position: relative;
+    background: #14171d;
+    border: 1px solid rgba(234, 179, 8, 0.16);
+}
+
+.calc-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f5c542, #d4af37);
+    color: var(--ink);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.calc-car-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.calc-car-option:hover { border-color: rgba(212, 175, 55, 0.5); }
+.calc-car-option.is-active {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.12);
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.calc-coef {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+}
+
+.calc-service {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(10, 10, 12, 0.35);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.calc-service:hover { border-color: rgba(212, 175, 55, 0.45); }
+.calc-service.is-active {
+    border-color: rgba(212, 175, 55, 0.7);
+    background: rgba(212, 175, 55, 0.08);
+}
+.calc-service-price {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    margin-top: 2px;
+}
+
+.calc-check {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin-top: 2px;
+    border-radius: 6px;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    background: rgba(10, 10, 12, 0.6);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.calc-check svg {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    color: var(--ink);
+    transition: opacity 0.15s ease;
+}
+.calc-service.is-active .calc-check {
+    background: linear-gradient(135deg, #f5c542, #d4af37);
+    border-color: transparent;
+}
+.calc-service.is-active .calc-check svg { opacity: 1; }
+
+.calc-summary {
+    background: #14171d;
+    border: 1px solid rgba(234, 179, 8, 0.16);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+.calc-total {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+}
+@media (min-width: 768px) {
+    .calc-total { font-size: 2.6rem; }
+}
+
+/* ---------- Тёмные поля форм ---------- */
+.field-dark {
+    width: 100%;
+    background: #0f1115;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #fff;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field-dark::placeholder { color: #6b6b74; }
+.field-dark:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+/* ============================================================
+   ПЛАВНЫЙ СКРОЛЛ (LENIS) + СКРОЛЛ-АНИМАЦИИ (GSAP / ScrollTrigger)
+   ============================================================ */
+/* Базовые правила Lenis: собственный smooth-behavior отключён,
+   иначе он конфликтует с инерционной прокруткой */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Первый экран скрыт миллисекунды до старта анимации — без «мигания» */
+.anim-pending .hero-content { opacity: 0; }
+
+/* Пока GSAP двигает элемент, CSS-переходы у него отключены,
+   чтобы стили не спорили с покадровой анимацией (класс ставится в JS) */
+.is-revealing { transition: none !important; }
+
+/* Пока Lenis активен, встроенный smooth-скролл браузера выключен —
+   иначе он конфликтует с инерционной прокруткой */
+html.has-lenis { scroll-behavior: auto !important; }
+
+/* ---------- 3D-наклон карточек (data-tilt) ----------
+   Трансформом управляет GSAP, поэтому CSS-переход transform убран,
+   а фон/тень остаются с плавным переходом */
+.tilt-enabled,
+.reveal.is-visible.tilt-enabled {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+/* ---------- Счётчики в блоке «О нас» ---------- */
+.stat-tile {
+    background: #14171d;
+    border: 1px solid rgba(234, 179, 8, 0.16);
+    text-align: center;
+}
+.stat-value {
+    font-size: 2.1rem;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) {
+    .stat-value { font-size: 2.75rem; }
+}
+.stat-label {
+    margin-top: 0.5rem;
+    color: #9ca3af;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   3D-БЛОК «О СЕРВИСЕ» — СТУДИЙНАЯ МОДЕЛЬ АВТОМОБИЛЯ (Three.js + GLTFLoader)
+   ============================================================ */
+.service-3d-panel {
+    position: relative;
+    overflow: hidden;
+    /* Тёмный фон + двойное студийное свечение: золотое ключевое справа
+       и холодное циановое контровое слева снизу — перекликается со светом
+       3D-сцены (золотой ключевой + циановый контровой свет, static/js/car-3d.js) */
+    background:
+        radial-gradient(ellipse at 26% 84%, rgba(56, 189, 248, 0.07), transparent 58%),
+        radial-gradient(ellipse at 72% 46%, rgba(234, 179, 8, 0.06), transparent 62%),
+        #14171d;
+    border: 1px solid rgba(234, 179, 8, 0.16);
+}
+.service-3d-panel > * { position: relative; z-index: 1; }
+
+/* Акцентные галочки блока «О сервисе» — холодный синий */
+.service-3d-check {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin-top: 1px;
+    border-radius: 999px;
+    background: var(--accent-cyan-glow);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: var(--accent-cyan-light);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.service-3d-check svg { width: 11px; height: 11px; }
+
+/* Сцена: резервируем место до загрузки Three.js, чтобы не «прыгала» вёрстка */
+.service-3d-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 300px;
+}
+.service-3d-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+/* Класс ставит car-3d.js после первого отрисованного кадра */
+.service-3d-panel.is-3d-ready .service-3d-canvas { opacity: 1; }
+
+/* Индикатор загрузки модели: виден, пока идут библиотеки Three.js
+   и файл /static/models/car.glb. Классы is-3d-loading / is-3d-ready /
+   is-3d-fallback ставит static/js/car-3d.js */
+.service-3d-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.service-3d-panel.is-3d-loading .service-3d-loader { opacity: 1; }
+.service-3d-panel.is-3d-ready .service-3d-loader { opacity: 0; }
+.service-3d-loader-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    animation: service3dPulse 1.1s ease-in-out infinite;
+}
+@keyframes service3dPulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (min-width: 1024px) {
+    .service-3d-stage {
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 440px;
+    }
+}
+
+/* Статичная CSS-графика, если WebGL, CDN или сама модель недоступны
+   (а также при включённой экономии трафика — saveData) */
+.is-3d-fallback .service-3d-canvas,
+.is-3d-fallback .service-3d-loader { display: none; }
+.is-3d-fallback .service-3d-stage::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(66%, 340px);
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    /* Двойной свет даже в статичной заглушке: золото сверху слева, холодный синий снизу справа */
+    background:
+        radial-gradient(circle, transparent 0 32%, rgba(160, 166, 178, 0.35) 34%, rgba(120, 126, 138, 0.5) 56%, rgba(64, 68, 76, 0.45) 60%, transparent 62%),
+        radial-gradient(circle at 32% 34%, rgba(234, 179, 8, 0.24), transparent 68%),
+        radial-gradient(circle at 70% 68%, rgba(56, 189, 248, 0.24), transparent 62%);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 0 58px rgba(234, 179, 8, 0.16), 0 0 92px rgba(56, 189, 248, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .anim-pending .hero-content { opacity: 1; }
+    .stat-tile, .stat-value { transition: none; }
+    .service-3d-canvas, .service-3d-loader { transition: none; }
+    .service-3d-loader-dot { animation: none; }
+    .tech-badge-dot::after { animation: none; }
+    .gold-card::before, .review-card::before { transition: none; }
+}
+
