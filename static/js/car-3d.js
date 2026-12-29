@@ -32,7 +32,7 @@
      (static/js/scroll-animations.js).
    ============================================================ */
 
-const MODEL_URL = '/static/models/car.glb';
+const MODEL_URL = './static/models/car.glb';
 
 /* Папка Draco-декодера для сжатой модели (KHR_draco_mesh_compression):
    DRACOLoader подгружает из неё draco_wasm_wrapper.js и draco_decoder.wasm.
